@@ -22,8 +22,12 @@ Use the user's answer for this release. If they already requested publication
 and upgrade, proceed directly. An explicit local-only choice completes the work
 locally. Publishing changes from the separate Dots checkout has its own scope.
 
-1. In the standalone checkout, review the diff and index, stage the feature's
-   files explicitly and commit them. Verify the push URL and release branch.
+1. Before publishing, compare the installed package files with the standalone
+   revision recorded in `package.toml`. This can reveal older edits already
+   committed in Dots. If they differ, identify the changes and ask whether
+   to include them in the release. In the standalone checkout, review the diff
+   and index, stage the feature's files explicitly and commit them. Verify the
+   push URL and release branch.
    For `origin` pointing to `5nik7/dots.yazi` and its `main` release branch, run
    `git -c push.followTags=false push --recurse-submodules=no origin HEAD:refs/heads/main`.
    Compare `git rev-parse HEAD` with `git ls-remote origin refs/heads/main`.

@@ -97,7 +97,10 @@ end
         def publish(name, light=False):
             folder = state / 'generations' / name
             folder.mkdir(parents=True)
-            (folder / 'colors.json').write_text(json.dumps(theme_fixture.document(light)))
+            doc = theme_fixture.document(light)
+            if light:
+                doc['preferences'] = {'schema': 1, 'apps': {'yazi': {'icons': {'git.branch': 'BR>'}}}}
+            (folder / 'colors.json').write_text(json.dumps(doc))
             (state / 'current').write_text(name + '\n')
         publish('g.dark')
         socket = root / 'tmux.sock'
@@ -161,14 +164,18 @@ end
                                         stderr=slave, env=env, cwd=root, preexec_fn=session)
                 os.close(slave)
             pump(2)
-            check()
+            initial = check()
+            assert 'BR>fixture' not in initial['text'], initial
             # A direct queued job must also obey the UI-owned hidden state.
             if hidden: key('!')
             publish('g.light', True)
             subprocess.run(['ya', 'pub-to', '0', 'dots-theme-changed', '--str', str(state.parent)],
                            env=env, check=True, capture_output=True, timeout=5)
             pump(.5)
-            assert check()['theme'] == 'test-light'
+            refreshed = check()
+            assert refreshed['theme'] == 'test-light', refreshed
+            assert ('BR>fixture' in refreshed['text']) == (not hidden), refreshed
+            assert refreshed['request'] == initial['request'], refreshed
             for width in (40, 80, 120):
                 if in_tmux: tmux_run('resize-window', '-t', 'fixture:0', '-x', str(width), '-y', '30')
                 else: fcntl.ioctl(master, termios.TIOCSWINSZ, struct.pack('HHHH', 30, width, 0, 0))

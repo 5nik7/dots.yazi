@@ -52,9 +52,11 @@ Python and Git. It uses private sockets and owned PTYs, Git/config/cache/state
 roots and a stub git-it. It checks enabled hiding inside tmux, visible output
 outside tmux and explicit opt-out inside tmux, including zero rendered header
 width, header query suppression, per-file fetching, theme refresh and 40/80/120
-columns. `--config-dir /path/to/dots/config/yazi` tests a copied personal config;
-only the tested option and probe's right-header component are selected in the
-fixture. The general native runner clears inherited tmux variables so its normal
+columns. The live publication changes the branch symbol on cached Git data and
+checks that the Git request counter stays steady. Use
+`--config-dir /path/to/dots/config/yazi` to test a copied personal configuration.
+The fixture overrides the Githead visibility option and the probe's right-header
+component. The general native runner clears inherited tmux variables so its normal
 Git-header assertions are independent of the invoking terminal. Native Linux,
 WSL and Windows remain separate acceptance checks; no shell route or application
 destination changes are needed for this shared Lua option.
