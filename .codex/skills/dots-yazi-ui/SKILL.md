@@ -11,4 +11,4 @@ Trace a setting from main setup through the component getter to the actual redra
 
 Keep full styles intact: foreground, background, resets and false attributes all matter. Preserve explicit hover-part overrides and symlink/target distinctions. Use cached MIME metadata; never probe files or invoke tools during redraw. Reject malformed snapshots before swapping last-good state.
 
-Run component Lua cases plus test-theme-native.py for actual dark/light and mode rendering. When updating Dots too, compare both worktrees and sync reviewed runtime files; keep separate Git histories and validate the copied personal config in an owned fixture.
+Run component Lua cases plus test-theme-native.py for actual dark/light and mode rendering. When updating Dots too, compare both worktrees and validate the copied personal config in an owned fixture. Finish with the [publish and upgrade prompt](../../../CONTRIBUTING.md#publish-and-upgrade) for the standalone plugin.

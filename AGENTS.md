@@ -18,6 +18,9 @@ that directory or convert repository boundaries as part of a feature change.
 - Update README/config examples, docs and tests with every public behavior change.
   Keep the standalone runners usable without a parent Dots checkout.
 - No commits, pushes, package installs or unrelated removals without authorization.
+- After finishing and validating plugin changes, ask whether to publish the
+  standalone changes and upgrade the user's installed Yazi plugin. If the user
+  already requested both, execute the [release workflow](CONTRIBUTING.md#publish-and-upgrade).
 
 Local skills are indexed in .codex/README.md. They supplement this guide rather
 than duplicating project rules.

@@ -11,4 +11,6 @@ Run Lua tests before native PTYs. test-ls-colors.py compares the resolver with G
 
 Use real UI context for cx and Dotline probes (a sync entry or module-scope ya.sync). Review native mode transitions and complete redraws, not just helper return values. Keep process cleanup bounded and sequential on Termux. Distinguish optional-tool skips from successful platform evidence.
 
-Validate Markdown links, Lua syntax and git diff --check. If coordinating with Dots, run its tools/check_yazi_bundle.py against this checkout after syncing shared sources. Do not copy .git or machine state into fixtures.
+Validate Markdown links, Lua syntax and git diff --check. Do not copy .git or machine state into fixtures.
+
+After plugin changes pass validation, use the [publish and upgrade workflow](../../../CONTRIBUTING.md#publish-and-upgrade). Ask to execute it if approval is pending. When already authorized, verify the remote commit and the package-manager upgrade before reporting completion.
