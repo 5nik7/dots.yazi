@@ -4,6 +4,17 @@
 arguments. Dotline renders headers/status; hover supplies fitted path/link spans;
 githead keeps asynchronous Git results separate from command-free rendering.
 
+Dotline samples tmux membership at setup. Each root layout records whether the
+header gets a row, and its child builder uses that same decision. The tab
+component derives labels from Yazi’s in-memory tab names and directory URLs.
+Opening, closing, reordering, renaming and navigation follow native redraws.
+
+Managed configurations can request one asynchronous `dots config get
+apps.yazi.tab_bar --json` read at startup. The UI owns the one-shot request and
+applies the recognized settings over the Lua defaults. A changed setting triggers
+a layout refresh. A missing command, failed lookup or unreadable response leaves
+the Lua configuration in effect. Theme publication updates colors independently.
+
 Githead samples `TMUX` once during setup when `hide_in_tmux` is enabled. Hidden
 headers retain empty getters and recoloring closures but install no refresh
 subscriptions. Module-level sync guards stop asynchronous jobs before subprocesses

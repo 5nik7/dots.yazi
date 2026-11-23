@@ -94,6 +94,7 @@ if {tool!r} in ('glow','rich'):
 os.execv({real!r},[{tool!r}]+sys.argv[1:])
 ''')
             script.chmod(0o700)
+        (root/'bin/dots').symlink_to(shutil.which('false'))
         self.env={k:v for k,v in os.environ.items() if k in ('PATH','LD_PRELOAD','PREFIX','TERMUX_VERSION')}
         self.env.update(HOME=str(root/'home'),YAZI_CONFIG_HOME=str(self.cfg),XDG_CONFIG_HOME=str(root/'config-root'),
             XDG_CACHE_HOME=str(root/'cache'),XDG_STATE_HOME=str(root/'state'),XDG_DATA_HOME=str(root/'data'),

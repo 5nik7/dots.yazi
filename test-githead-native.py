@@ -7,7 +7,6 @@ import json
 import os
 from pathlib import Path
 import pty
-import re
 import select
 import shlex
 import shutil
@@ -49,12 +48,18 @@ def run_case(config, in_tmux, enabled):
         for name in ('init.lua', 'keymap.toml', 'yazi.toml'):
             shutil.copyfile(config / name, cfg / name)
         source = (cfg / 'init.lua').read_text()
-        setting = 'hide_in_tmux = ' + str(enabled).lower() + ','
-        if re.search(r'\bhide_in_tmux\s*=', source):
-            source = re.sub(r'hide_in_tmux\s*=\s*(true|false)\s*,', setting, source)
-        else:
-            source, count = re.subn(r'(\bgithead\s*=\s*\{)', r'\1\n    ' + setting, source, count=1)
-            assert count == 1
+        # Override only Githead, even when the tab bar also sets hide_in_tmux.
+        source = """local real_require = require
+local function require(id)
+  local plugin = real_require(id)
+  if id ~= "dots" then return plugin end
+  return setmetatable({ setup = function(_, opts)
+    opts.githead = opts.githead or {}
+    opts.githead.hide_in_tmux = %s
+    return plugin:setup(opts)
+  end }, { __index = plugin })
+end
+""" % str(enabled).lower() + source
         # Exercise the real candidate config; fix only the probe's target layout.
         source += "\nDotline.config.header_line.right = { section_a={}, section_b={{type='coloreds', name='githead'}}, section_c={} }\n"
         (cfg / 'init.lua').write_text(source)
@@ -74,6 +79,7 @@ def run_case(config, in_tmux, enabled):
                        check=True, capture_output=True, timeout=5)
         (root / 'work/file.txt').write_text('untracked fixture\n')
         commands = root / 'commands.jsonl'
+        (root / 'bin/dots').symlink_to(shutil.which('false'))
         for program in ('git', 'git-it'):
             target = root / 'bin' / program
             body = ('#!' + sys.executable + '\nimport json, os, sys\n'

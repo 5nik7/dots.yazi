@@ -4,6 +4,7 @@ Run from this repository, sequentially:
 
 ```sh
 lua test.lua
+lua test-tab-bar.lua
 lua test-preview.lua
 lua test-color-refs.lua
 lua test-git-colors.lua
@@ -13,6 +14,7 @@ lua test-ls-colors.lua
 python3 -B test-ls-colors.py
 python3 -B test-native.py
 python3 -B test-githead-native.py
+python3 -B test-tab-bar-native.py
 python3 -B test-preview-native.py
 python3 -B test-preview-native.py --backend leaf
 python3 -B test-theme-native.py
@@ -33,6 +35,15 @@ Termux evidence does not establish Windows behavior. No test installs dependenci
 
 Before reporting success, run Lua syntax checks and git diff --check. Verify all
 relative Markdown links. Missing tools must be reported as missing checks.
+
+The tab-bar Lua tests cover label modes, duplicate folders, parent suffixes,
+renames, narrow widths and the row allocated to each component. The native
+tab-bar runner uses a private tmux terminal to capture settled Yazi frames with
+`TMUX` present or cleared. It exercises live tab changes, the startup Config
+read and the file-pane row reclaimed by a hidden header at 40/80/120 columns.
+Use `--config-dir /path/to/dots/config/yazi` to exercise the managed setup and
+`--pinned-plugin-dir /path/to/dots/config/yazi/plugins/dots.yazi` to also check
+the same setup against a copy of the previously installed release.
 
 Githead Lua cases cover absent/empty/populated `TMUX`, omitted/false/true
 `hide_in_tmux`, suppressed subscriptions and commands, queued results, cached

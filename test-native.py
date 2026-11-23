@@ -125,7 +125,7 @@ def run():
     repo_color, owned_color = option('repo_color', 'blue'), option('repo_owned_color', 'blue')
     with tempfile.TemporaryDirectory(prefix="dots-yazi-test-") as temporary:
         root = Path(temporary)
-        for name in ("home", "config", "state", "cache", "data", "runtime", "tmp", "work", "outside"):
+        for name in ("home", "config", "state", "cache", "data", "runtime", "tmp", "work", "outside", "bin"):
             (root / name).mkdir()
         cfg = root / "config"
         shutil.copytree(plugin, cfg / "plugins/dots.yazi", ignore=shutil.ignore_patterns(".git", ".codex", ".agents", "tests"))
@@ -144,10 +144,12 @@ def run():
             for key, target in (("1", root / "outside/Downloads"), ("2", root / "outside"), ("3", root / "work")):
                 file.write('\n[[mgr.prepend_keymap]]\non = ' + json.dumps(key) + '\nrun = ' + json.dumps("cd " + str(target)) + '\n')
         (root / "outside/Downloads").mkdir()
+        (root / "bin/dots").symlink_to(shutil.which("false"))
         env = os.environ.copy()
         for name in ("TMUX", "TMUX_PANE", "YAZI_ID", "YAZI_LEVEL", "APPDATA", "LOCALAPPDATA", "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"):
             env.pop(name, None)
         env.update(
+            PATH=str(root / "bin") + os.pathsep + env["PATH"],
             HOME=str(root / "home"), XDG_CONFIG_HOME=str(root / "config-root"),
             YAZI_CONFIG_HOME=str(cfg), XDG_STATE_HOME=str(root / "state"),
             XDG_CACHE_HOME=str(root / "cache"), XDG_DATA_HOME=str(root / "data"),

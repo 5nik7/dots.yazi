@@ -107,6 +107,12 @@ require("dots"):setup({
     permissions_s_fg = "black",
 
     tab_width = 0,
+    tab_bar = {
+      hide_in_tmux = true,
+      only_with_multiple_tabs = true,
+      labels = "auto",
+      width = 20,
+    },
 
     selected = { icon = "󰻭", fg = "yellow" },
     copied = { icon = "", fg = "green" },
