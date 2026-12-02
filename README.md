@@ -347,6 +347,6 @@ and [contributing](CONTRIBUTING.md). Repository workflows are in [.codex](.codex
 
 With Dots enabled, omitted Githead colors follow shared roles for repository, owned repository, branch, ahead/behind, staged/modified/untracked and conflict state. Ownership still comes from the existing git-it integration and its configuration. Per-file Git indicators use complete Dots Git styles, including backgrounds, resets and explicit false attributes; `th.git` overrides win. Signs and hovered-row styling are preserved, and file names keep their file-type/MIME styling.
 
-Githead also follows published Dots icon preferences for branch, ahead, behind, stash, staged, modified and untracked markers. For example, a change to `icons.apps.yazi.git.branch` updates the symbol beside the current branch when the running plugin receives the Dots theme notification.
+Githead also follows published Dots icon preferences for branch, ahead, behind, stash, staged, modified and untracked markers. For example, a change to `icons.yazi.git.branch` updates the symbol beside the current branch when the running plugin receives the Dots theme notification.
 
 For remote installations, publish source changes first and update with `ya pkg upgrade 5nik7/dots`. Do not patch installed package files or edit their manifest hash. Restart Yazi once to load new plugin code; subsequent Dots palette publications update the running UI.
