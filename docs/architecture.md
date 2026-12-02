@@ -10,7 +10,7 @@ component derives labels from Yazi’s in-memory tab names and directory URLs.
 Opening, closing, reordering, renaming and navigation follow native redraws.
 
 Managed configurations can request one asynchronous `dots config get
-apps.yazi.tab_bar --json` read at startup. The UI owns the one-shot request and
+yazi.settings.tab_bar --json` read at startup. The UI owns the one-shot request and
 applies the recognized settings over the Lua defaults. A changed setting triggers
 a layout refresh. A missing command, failed lookup or unreadable response leaves
 the Lua configuration in effect. Theme publication updates colors independently.

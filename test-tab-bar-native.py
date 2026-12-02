@@ -15,7 +15,7 @@ import unicodedata
 
 PLUGIN = Path(__file__).resolve().parent
 FIXTURE = PLUGIN / 'tests/fixtures/config'
-QUERY = ['config', 'get', 'apps.yazi.tab_bar', '--json']
+QUERY = ['config', 'get', 'yazi.settings.tab_bar', '--json']
 DEFAULTS = dict(hide_in_tmux=True, only_with_multiple_tabs=True, labels='auto', width=20)
 PROBE = '''--- @sync entry
 return { entry = function()

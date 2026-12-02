@@ -116,7 +116,7 @@ require, os.getenv = saved_require, saved_getenv
 print("PASS tab labels, width, partial settings, raw tmux detection and live header geometry")
 
 local json = dofile("json.lua")
-local key = "apps.yazi.tab_bar"
+local key = "yazi.settings.tab_bar"
 local unix = { "dots", "config", "get", key, "--json" }
 local function check_bridge(platform, checkout, reply, expected_argv, expect_change)
   local state, events, calls = { _id = "dots.tab-bar-config" }, {}, 0
@@ -174,7 +174,7 @@ check_bridge("windows", "C:/Dots Checkout", valid, {
 }, true)
 check_bridge("windows", nil, valid, {
   "powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
-  "dots.ps1 config get apps.yazi.tab_bar --json; exit $LASTEXITCODE",
+  "dots.ps1 config get yazi.settings.tab_bar --json; exit $LASTEXITCODE",
 }, true)
 check_bridge("linux", nil, valid, unix, true)
 check_bridge("linux", nil, nil, unix, false)

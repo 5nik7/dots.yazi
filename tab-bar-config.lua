@@ -1,6 +1,6 @@
 --- @since 26.9.1
 -- Only Dots-managed configurations opt into a single profile read at startup.
-local key = "apps.yazi.tab_bar"
+local key = "yazi.settings.tab_bar"
 local claim_read = ya.sync(function(state)
   if not state.pending then return false end
   state.pending = false
@@ -25,7 +25,7 @@ local function read()
     if checkout and checkout ~= "" then
       command = shell:arg({ "-File", checkout .. "/bin/dots.ps1", "config", "get", key, "--json" })
     else
-      command = shell:arg({ "-Command", "dots.ps1 config get apps.yazi.tab_bar --json; exit $LASTEXITCODE" })
+      command = shell:arg({ "-Command", "dots.ps1 config get yazi.settings.tab_bar --json; exit $LASTEXITCODE" })
     end
   else
     command = Command("dots"):arg({ "config", "get", key, "--json" })
